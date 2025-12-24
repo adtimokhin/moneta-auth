@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moneta-auth"
+version = "0.1.0"
+description = "Distributed authentication and authorization package for Moneta services"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Moneta Team"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Framework :: FastAPI",
+    "Topic :: Security",
+]
+keywords = ["authentication", "authorization", "jwt", "rbac", "fastapi"]
+
+dependencies = [
+    "python-jose[cryptography]>=3.3.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "bcrypt>=4.0.0",
+]
+
+[project.optional-dependencies]
+fastapi = [
+    "fastapi>=0.100.0",
+    "starlette>=0.27.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
+all = [
+    "moneta-auth[fastapi]",
+    "moneta-auth[dev]",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/moneta/moneta-auth"
+"Bug Reports" = "https://github.com/moneta/moneta-auth/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["moneta_auth*"]
+
+[tool.setuptools.package-data]
+moneta_auth = ["py.typed"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
