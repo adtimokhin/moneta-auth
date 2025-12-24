@@ -34,3 +34,4 @@ class PermissionEntity(str, Enum):
     ALL_USERS = 'ALL_USERS'
     ALL_ROLES = 'ALL_ROLES'
     INSTRUMENT = 'INSTRUMENT'
+    DOCUMENT = 'DOCUMENT'

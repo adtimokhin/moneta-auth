@@ -43,6 +43,12 @@ DEFAULT_ROLE_PERMISSIONS: dict[UserRole, set[tuple[PermissionVerb, PermissionEnt
         (Verb.CREATE, Entity.INSTRUMENT),
         (Verb.UPDATE, Entity.INSTRUMENT),
         (Verb.DELETE, Entity.INSTRUMENT),
+
+        # Document management
+        (Verb.VIEW, Entity.DOCUMENT),
+        (Verb.CREATE, Entity.DOCUMENT),
+        (Verb.UPDATE, Entity.DOCUMENT),
+        (Verb.DELETE, Entity.DOCUMENT),
     },
 
     UserRole.BUYER: {
@@ -50,6 +56,9 @@ DEFAULT_ROLE_PERMISSIONS: dict[UserRole, set[tuple[PermissionVerb, PermissionEnt
         (Verb.VIEW, Entity.COMPANY),
         (Verb.VIEW, Entity.COMPANY_ADDRESS),
         (Verb.VIEW, Entity.INSTRUMENT),
+
+        # Document access (view only)
+        (Verb.VIEW, Entity.DOCUMENT),
     },
 
     UserRole.SELLER: {
@@ -57,6 +66,9 @@ DEFAULT_ROLE_PERMISSIONS: dict[UserRole, set[tuple[PermissionVerb, PermissionEnt
         (Verb.VIEW, Entity.COMPANY),
         (Verb.VIEW, Entity.COMPANY_ADDRESS),
         (Verb.VIEW, Entity.INSTRUMENT),
+
+        # Document access (view only)
+        (Verb.VIEW, Entity.DOCUMENT),
     },
 
     UserRole.ISSUER: {
@@ -73,6 +85,12 @@ DEFAULT_ROLE_PERMISSIONS: dict[UserRole, set[tuple[PermissionVerb, PermissionEnt
         # Instrument management (view and update only)
         (Verb.VIEW, Entity.INSTRUMENT),
         (Verb.UPDATE, Entity.INSTRUMENT),
+
+        # Document management (full access for their own documents)
+        (Verb.VIEW, Entity.DOCUMENT),
+        (Verb.CREATE, Entity.DOCUMENT),
+        (Verb.UPDATE, Entity.DOCUMENT),
+        (Verb.DELETE, Entity.DOCUMENT),
     },
 }
 
